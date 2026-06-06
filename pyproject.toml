@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-goal-scaffold"
+version = "0.1.0"
+description = "A local-first CLI that scaffolds maintainable OSS repositories for Codex-driven development."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "codex-goal-scaffold contributors" }
+]
+keywords = ["codex", "cli", "scaffold", "oss", "templates"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+codex-goal-scaffold = "codex_goal_scaffold.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/phase-shift-lab/codex-goal-scaffold"
+Issues = "https://github.com/phase-shift-lab/codex-goal-scaffold/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

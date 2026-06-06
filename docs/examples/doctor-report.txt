@@ -1,0 +1,16 @@
+codex-goal-scaffold doctor
+Root: ./my-oss-tool
+
+[OK] README: README.md
+[OK] License: LICENSE
+[OK] Changelog: CHANGELOG.md
+[OK] Contributing guide: CONTRIBUTING.md
+[OK] Security policy: SECURITY.md
+[OK] Agent instructions: AGENTS.md
+[OK] GitHub Actions workflows: .github/workflows
+[OK] Issue templates: .github/ISSUE_TEMPLATE
+[OK] Pull request template: .github/pull_request_template.md
+[OK] Tests directory: tests
+[OK] Release checklist: docs/release-checklist.md
+
+Repository health: healthy

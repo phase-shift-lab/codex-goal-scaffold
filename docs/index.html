@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>codex-goal-scaffold</title>
+    <meta name="description" content="A local-first CLI that scaffolds maintainable OSS repositories for Codex-driven development.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top">codex-goal-scaffold</a>
+        <div class="nav-links">
+          <a href="#quick-start">Quick start</a>
+          <a href="#generated-files">Generated files</a>
+          <a href="#previews">Previews</a>
+          <a href="https://github.com/phase-shift-lab/codex-goal-scaffold">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-first OSS maintainer scaffolding</p>
+          <h1>codex-goal-scaffold</h1>
+          <p class="lede">A small CLI that creates a practical repository baseline for Codex-driven development: docs, CI, tests, security policy, contribution guide, issue templates, PR template, release checklist, AGENTS.md, and reusable <code>/goal</code> prompts.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#quick-start">Start locally</a>
+            <a class="button secondary" href="https://github.com/phase-shift-lab/codex-goal-scaffold">View on GitHub</a>
+          </div>
+        </div>
+        <div class="terminal-panel" aria-label="Terminal preview">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+          </div>
+          <pre><code>$ codex-goal-scaffold init my-oss-tool --type python-cli --license MIT
+Created 23 files in ./my-oss-tool
+
+$ cd my-oss-tool
+$ codex-goal-scaffold doctor
+[OK] README: README.md
+[OK] License: LICENSE
+[OK] GitHub Actions workflows: .github/workflows
+[OK] Release checklist: docs/release-checklist.md
+
+Repository health: healthy</code></pre>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Why it exists</p>
+          <h2>Keep the maintainer baseline from becoming an afterthought.</h2>
+        </div>
+        <div class="split">
+          <p>Agent-assisted work gets easier to review when a repository starts with clear safety rules, deterministic project files, tests, and release steps. This tool creates those files locally without API keys, tracking, analytics, or service dependencies.</p>
+          <p>The MVP is intentionally simple: Python, <code>argparse</code>, standard-library filesystem handling, pytest tests, and copy-pasteable Codex <code>/goal</code> templates.</p>
+        </div>
+      </section>
+
+      <section id="quick-start" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Quick start</p>
+          <h2>Create a repository scaffold locally.</h2>
+        </div>
+        <pre class="code-block"><code>python -m pip install -e ".[dev]"
+codex-goal-scaffold init my-oss-tool --type python-cli --license MIT
+cd my-oss-tool
+python -m pytest
+codex-goal-scaffold doctor</code></pre>
+      </section>
+
+      <section id="generated-files" class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Generated files</p>
+          <h2>OSS-ready structure without a build step.</h2>
+        </div>
+        <div class="file-grid">
+          <div>
+            <h3>Maintainer docs</h3>
+            <ul>
+              <li>README.md</li>
+              <li>CHANGELOG.md</li>
+              <li>CONTRIBUTING.md</li>
+              <li>SECURITY.md</li>
+              <li>CODE_OF_CONDUCT.md</li>
+              <li>AGENTS.md</li>
+            </ul>
+          </div>
+          <div>
+            <h3>GitHub workflow</h3>
+            <ul>
+              <li>.github/workflows/ci.yml</li>
+              <li>Bug report template</li>
+              <li>Feature request template</li>
+              <li>Docs issue template</li>
+              <li>Pull request template</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Codex workflow</h3>
+            <ul>
+              <li>initial-mvp.md</li>
+              <li>bugfix.md</li>
+              <li>refactor.md</li>
+              <li>release-prep.md</li>
+              <li>release-checklist.md</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Doctor preview</p>
+          <h2>Check whether a repository has the expected maintainer files.</h2>
+        </div>
+        <pre class="code-block"><code>$ codex-goal-scaffold doctor
+[OK] README: README.md
+[OK] License: LICENSE
+[OK] Changelog: CHANGELOG.md
+[OK] Contributing guide: CONTRIBUTING.md
+[OK] Security policy: SECURITY.md
+[OK] Agent instructions: AGENTS.md
+[OK] GitHub Actions workflows: .github/workflows
+[OK] Issue templates: .github/ISSUE_TEMPLATE
+[OK] Pull request template: .github/pull_request_template.md
+[OK] Tests directory: tests
+[OK] Release checklist: docs/release-checklist.md
+
+Repository health: healthy</code></pre>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <p class="eyebrow">Reusable Codex /goal templates</p>
+          <h2>Start common maintainer tasks with clear completion criteria.</h2>
+        </div>
+        <div class="goal-list" aria-label="Codex goal templates">
+          <article>
+            <h3>Initial MVP</h3>
+            <p>Defines the smallest useful product boundary, docs updates, and verification commands.</p>
+          </article>
+          <article>
+            <h3>Bugfix</h3>
+            <p>Focuses on reproducing the failure, patching the owner file, and adding a regression test.</p>
+          </article>
+          <article>
+            <h3>Refactor</h3>
+            <p>Keeps behavior unchanged while improving structure or removing real duplication.</p>
+          </article>
+          <article>
+            <h3>Release prep</h3>
+            <p>Checks tests, doctor output, changelog, README examples, and known limitations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="previews" class="section-band">
+        <div class="section-heading">
+          <p class="eyebrow">Generated file previews</p>
+          <h2>Inspect sample output before creating a project.</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Generated file previews">
+          <button type="button" class="tab is-active" data-preview="readme" role="tab" aria-selected="true">README.md</button>
+          <button type="button" class="tab" data-preview="agents" role="tab" aria-selected="false">AGENTS.md</button>
+          <button type="button" class="tab" data-preview="security" role="tab" aria-selected="false">SECURITY.md</button>
+          <button type="button" class="tab" data-preview="ci" role="tab" aria-selected="false">ci.yml</button>
+        </div>
+        <pre class="code-block preview-block"><code id="preview-content"></code></pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Static demo site. No build step, analytics, tracking, forms, API calls, or external assets.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
